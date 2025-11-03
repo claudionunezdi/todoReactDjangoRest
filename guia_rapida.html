@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Completa Django + React + TypeScript</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding-top: 60px;
+    }
+
+    /* --- Barra de Navegación --- */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 15px 0;
+      z-index: 1000;
+    }
+    nav a {
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #3498db;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    h1 { font-size: 2.2em; margin-bottom: 10px; }
+    h2 { font-size: 1.6em; margin-top: 40px; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
+    h3 { font-size: 1.3em; margin-top: 25px; color: #34495e; }
+
+    p { margin: 10px 0; }
+
+    .code-block {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 15px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+    .code-header {
+      background: #34495e;
+      padding: 8px 12px;
+      margin: -15px -15px 10px -15px;
+      border-radius: 6px 6px 0 0;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+    .file-structure {
+      background: #ecf0f1;
+      padding: 15px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      margin: 15px 0;
+    }
+
+    .note {
+      background: #dff0d8;
+      border-left: 4px solid #28a745;
+      padding: 12px;
+      border-radius: 6px;
+      color: #155724;
+      margin: 15px 0;
+    }
+
+    .warning {
+      background: #f8d7da;
+      border-left: 4px solid #dc3545;
+      padding: 12px;
+      border-radius: 6px;
+      color: #721c24;
+      margin: 15px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #3498db;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #7f8c8d;
+      font-size: 0.9em;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#django">Django</a>
+    <a href="#react">React</a>
+    <a href="#typescript">TypeScript</a>
+    <a href="#hooks">Hooks</a>
+  </nav>
+
+  <div class="container">
+    <h1>Guía Completa Django + React + TypeScript</h1>
+    <p>Referencia práctica para configurar, desarrollar y mantener proyectos Full-Stack modernos.</p>
+
+    <!-- DJANGO -->
+    <h2 id="django">🐍 Backend Django</h2>
+
+    <h3>Estructura de Proyecto</h3>
+    <div class="file-structure">
+proyecto/<br>
+├── backend/<br>
+│   ├── manage.py<br>
+│   ├── proyecto/<br>
+│   ├── apps/<br>
+│   └── requirements.txt<br>
+└── frontend/
+    </div>
+
+    <h3>Reconocimiento del Módulo <code>apps</code></h3>
+    <div class="code-block">
+      <div class="code-header">backend/apps/__init__.py</div>
+# Archivo vacío que convierte la carpeta "apps" en un módulo de Python
+    </div>
+    <div class="note">✅ Sin este archivo, Django no reconocerá <code>apps.mi_app</code>.</div>
+
+    <h3>Configuración Inicial</h3>
+    <div class="code-block">
+      <div class="code-header">backend/proyecto/settings.py</div>
+'rest_framework',<br>
+'corsheaders',<br><br>
+'apps.mi_app',<br><br>
+MIDDLEWARE = [<br>
+  'corsheaders.middleware.CorsMiddleware',<br>
+  'django.middleware.common.CommonMiddleware',<br>
+]<br><br>
+CORS_ALLOWED_ORIGINS = [<br>
+  "http://localhost:3000",<br>
+  "http://localhost:5173",<br>
+]
+    </div>
+
+    <h3>Modelo, Serializer y ViewSet</h3>
+    <div class="code-block">
+      <div class="code-header">models.py</div>
+class MiModelo(models.Model):<br>
+    nombre = models.CharField(max_length=100)<br>
+    activo = models.BooleanField(default=True)<br>
+    creado_en = models.DateTimeField(auto_now_add=True)<br>
+    actualizado_en = models.DateTimeField(auto_now=True)
+    </div>
+    <div class="code-block">
+      <div class="code-header">serializers.py</div>
+class MiModeloSerializer(serializers.ModelSerializer):<br>
+    class Meta:<br>
+        model = MiModelo<br>
+        fields = '__all__'
+    </div>
+    <div class="code-block">
+      <div class="code-header">views.py</div>
+class MiModeloViewSet(viewsets.ModelViewSet):<br>
+    queryset = MiModelo.objects.all()<br>
+    serializer_class = MiModeloSerializer
+    </div>
+
+    <h3>Configuración REST Framework</h3>
+    <div class="code-block">
+      <div class="code-header">settings.py</div>
+REST_FRAMEWORK = {<br>
+  'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],<br>
+  'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],<br>
+}
+    </div>
+
+    <!-- REACT -->
+    <h2 id="react">⚛️ Frontend React</h2>
+
+    <h3>Configuración Inicial</h3>
+    <div class="code-block">
+npm create vite@latest frontend -- --template react-ts<br>
+npm install axios<br>
+npm install -D tailwindcss postcss autoprefixer
+    </div>
+
+    <h3>Estructura de Carpetas</h3>
+    <div class="file-structure">
+frontend/<br>
+├── src/<br>
+│   ├── components/<br>
+│   ├── services/<br>
+│   ├── types/<br>
+│   └── App.tsx<br>
+└── package.json
+    </div>
+
+    <h3>Ejemplo de Componente React</h3>
+    <div class="code-block">
+      <div class="code-header">App.tsx</div>
+import React, { useState, useEffect } from 'react';<br><br>
+function App() {<br>
+  const [contador, setContador] = useState(0);<br><br>
+  useEffect(() => { console.log('Componente montado'); }, []);<br><br>
+  return (<br>
+    <div><br>
+      <h2>Contador: {contador}</h2><br>
+      <button onClick={() => setContador(contador + 1)}>Incrementar</button><br>
+    </div><br>
+  );<br>
+}<br><br>
+export default App;
+    </div>
+
+    <!-- TYPESCRIPT -->
+    <h2 id="typescript">📘 Guía Básica TypeScript</h2>
+
+    <h3>Declaración de Variables</h3>
+    <div class="code-block">
+let nombre: string = 'Claudio';<br>
+let edad: number = 25;<br>
+let activo: boolean = true;<br>
+let lista: string[] = ['uno', 'dos'];
+    </div>
+
+    <h3>Funciones</h3>
+    <div class="code-block">
+function sumar(a: number, b: number): number { return a + b; }<br><br>
+const saludar = (nombre: string): void => { console.log(`Hola ${nombre}`); }
+    </div>
+
+    <h3>Interfaces</h3>
+    <div class="code-block">
+interface Usuario { id: number; nombre: string; activo: boolean; }<br><br>
+const user: Usuario = { id: 1, nombre: 'Claudio', activo: true };
+    </div>
+
+    <!-- HOOKS -->
+    <h2 id="hooks">🧠 Hooks React</h2>
+
+    <div class="code-block"><div class="code-header">useState</div>
+const [valor, setValor] = useState<string>('');</div>
+
+    <div class="code-block"><div class="code-header">useEffect</div>
+useEffect(() => { console.log('Montado'); }, []);</div>
+
+    <div class="code-block"><div class="code-header">useContext</div>
+const contexto = useContext(MiContexto);</div>
+
+    <div class="code-block"><div class="code-header">useRef</div>
+const inputRef = useRef<HTMLInputElement>(null);</div>
+
+    <div class="code-block"><div class="code-header">useMemo</div>
+const valorMemorizado = useMemo(() => calculoPesado(valor), [valor]);</div>
+
+    <div class="code-block"><div class="code-header">useCallback</div>
+const memoizedHandler = useCallback(() => console.log('Función memorizada'), []);</div>
+
+    <h3>Tabla de Referencia Rápida</h3>
+    <table>
+      <tr><th>Hook</th><th>Uso</th><th>Ejemplo</th></tr>
+      <tr><td><code>useState</code></td><td>Controla valores locales.</td><td>Contadores, inputs.</td></tr>
+      <tr><td><code>useEffect</code></td><td>Ejecuta efectos secundarios.</td><td>Llamadas API, logs.</td></tr>
+      <tr><td><code>useContext</code></td><td>Comparte estado global.</td><td>Auth, temas.</td></tr>
+      <tr><td><code>useRef</code></td><td>Accede al DOM.</td><td>Inputs, canvas.</td></tr>
+      <tr><td><code>useMemo</code></td><td>Memoriza cálculos.</td><td>Procesamiento pesado.</td></tr>
+      <tr><td><code>useCallback</code></td><td>Memoriza funciones.</td><td>Optimización.</td></tr>
+    </table>
+
+    <div class="note">
+      🎯 Esta guía cubre las configuraciones y prácticas más comunes en proyectos Django + React + TypeScript.
+    </div>
+
+    <footer>
+      Guía completa desarrollada por ChatGPT & Claudio © 2025
+    </footer>
+  </div>
+</body>
+</html>
